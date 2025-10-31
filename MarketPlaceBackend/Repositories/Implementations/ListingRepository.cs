@@ -143,5 +143,22 @@ public class ListingRepository : IListingRepository
     {
         return await _context.SaveChangesAsync();
     }
+
+    public async Task<UserListingStats> GetUserListingStatsAsync(int userId)
+    {
+        var listings = await _context.Listings
+            .Where(l => l.UserId == userId && l.Status != ListingStatus.Deleted)
+            .ToListAsync();
+
+        return new UserListingStats
+        {
+            TotalListings = listings.Count,
+            ActiveListings = listings.Count(l => l.Status == ListingStatus.Active),
+            SoldListings = listings.Count(l => l.Status == ListingStatus.Sold),
+            AuctionListings = listings.Count(l => l.ListingType == ListingType.Auction),
+            SaleListings = listings.Count(l => l.ListingType == ListingType.Sale),
+            TotalViews = listings.Sum(l => l.ViewCount)
+        };
+    }
 }
 

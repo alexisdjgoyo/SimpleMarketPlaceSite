@@ -1,0 +1,114 @@
+<app-navbar />
+
+<div class="dashboard-container">
+  @if (loading()) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Cargando dashboard...</p>
+    </div>
+  } @else if (error()) {
+    <div class="error-container">
+      <div class="error-content">
+        <h2>Error</h2>
+        <p>{{ error() }}</p>
+        <button (click)="loadDashboardData()" class="retry-button">Reintentar</button>
+      </div>
+    </div>
+  } @else if (user() && stats()) {
+    <div class="container">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <div class="welcome-content">
+          <h1>Bienvenido, {{ user()!.firstName }} {{ user()!.lastName }}</h1>
+          <p class="welcome-subtitle">
+            Miembro desde {{ formatDate(user()!.createdAt) }}
+            <span class="member-days">({{ getDaysSinceMember(user()!.createdAt) }} días)</span>
+          </p>
+        </div>
+        <div class="quick-actions">
+          <a [routerLink]="['/marketplace']" class="action-link">
+            📦 Explorar Marketplace
+          </a>
+          <button class="action-link" disabled>
+            ➕ Crear Anuncio (Próximamente)
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <!-- Total Listings Card -->
+        <div class="stat-card primary">
+          <div class="stat-icon">📋</div>
+          <div class="stat-content">
+            <h3 class="stat-value">{{ stats()!.totalListings }}</h3>
+            <p class="stat-label">Total de Anuncios</p>
+          </div>
+        </div>
+
+        <!-- Active Listings Card -->
+        <div class="stat-card success">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <h3 class="stat-value">{{ stats()!.activeListings }}</h3>
+            <p class="stat-label">Anuncios Activos</p>
+          </div>
+        </div>
+
+        <!-- Sold Listings Card -->
+        <div class="stat-card info">
+          <div class="stat-icon">💰</div>
+          <div class="stat-content">
+            <h3 class="stat-value">{{ stats()!.soldListings }}</h3>
+            <p class="stat-label">Vendidos</p>
+          </div>
+        </div>
+
+        <!-- Total Views Card -->
+        <div class="stat-card warning">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-content">
+            <h3 class="stat-value">{{ stats()!.totalViews }}</h3>
+            <p class="stat-label">Total de Vistas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing Types Section -->
+      <div class="listing-types-section">
+        <h2>Tipos de Anuncios</h2>
+        <div class="types-grid">
+          <div class="type-card sale">
+            <div class="type-icon">🛒</div>
+            <div class="type-content">
+              <h3>{{ stats()!.saleListings }}</h3>
+              <p>Ventas Directas</p>
+            </div>
+          </div>
+          <div class="type-card auction">
+            <div class="type-icon">🔨</div>
+            <div class="type-content">
+              <h3>{{ stats()!.auctionListings }}</h3>
+              <p>Subastas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Listings Section -->
+      <div class="my-listings-section">
+        <div class="section-header">
+          <h2>Mis Anuncios</h2>
+          <a [routerLink]="['/marketplace']" class="view-all-link">
+            Ver todos →
+          </a>
+        </div>
+        <div class="listings-placeholder">
+          <p>La gestión de tus anuncios estará disponible próximamente.</p>
+          <p class="placeholder-subtitle">Podrás crear, editar y eliminar tus anuncios desde aquí.</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+

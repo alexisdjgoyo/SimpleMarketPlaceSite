@@ -12,6 +12,7 @@
       @if (isAuthenticated()) {
         <div class="user-menu">
           <span class="user-name">Hola, {{ currentUser()?.firstName }}</span>
+          <a routerLink="/dashboard" class="nav-link">Dashboard</a>
           <a routerLink="/profile" class="nav-link">Mi Perfil</a>
           <button (click)="logout()" class="nav-link btn-logout">Cerrar Sesión</button>
         </div>

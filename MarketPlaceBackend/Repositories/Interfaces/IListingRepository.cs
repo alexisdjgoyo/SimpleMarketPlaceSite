@@ -14,6 +14,17 @@ public interface IListingRepository
     void Delete(Listing listing);
     Task IncrementViewCountAsync(int listingId);
     Task<int> SaveChangesAsync();
+    Task<UserListingStats> GetUserListingStatsAsync(int userId);
+}
+
+public class UserListingStats
+{
+    public int TotalListings { get; set; }
+    public int ActiveListings { get; set; }
+    public int SoldListings { get; set; }
+    public int AuctionListings { get; set; }
+    public int SaleListings { get; set; }
+    public int TotalViews { get; set; }
 }
 
 public class PaginatedResult<T>
