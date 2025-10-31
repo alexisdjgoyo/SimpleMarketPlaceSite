@@ -82,5 +82,10 @@ export class AuthService {
     const userJson = localStorage.getItem(this.USER_KEY);
     return userJson ? JSON.parse(userJson) : null;
   }
+
+  // Get current user
+  getCurrentUser(): User | null {
+    return this.currentUserSignal();
+  }
 }
 

@@ -1,0 +1,138 @@
+<app-navbar />
+
+<div class="listing-detail-container">
+  @if (loading()) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Cargando anuncio...</p>
+    </div>
+  } @else if (error()) {
+    <div class="error-container">
+      <div class="error-content">
+        <h2>Error</h2>
+        <p>{{ error() }}</p>
+        <button (click)="goBack()" class="back-button">Volver al Marketplace</button>
+      </div>
+    </div>
+  } @else if (listing()) {
+    <div class="container">
+      <!-- Back Button -->
+      <button (click)="goBack()" class="back-button-top">
+        ← Volver al Marketplace
+      </button>
+
+      <div class="listing-content">
+        <!-- Images Section -->
+        <div class="images-section">
+          <div class="main-image">
+            <img 
+              [src]="getPrimaryImage()" 
+              [alt]="listing()!.title"
+              class="main-image-img"
+            />
+            @if (listing()!.listingType === 'Auction') {
+              <span class="listing-badge auction-badge">Subasta</span>
+            } @else {
+              <span class="listing-badge sale-badge">Venta</span>
+            }
+          </div>
+
+          @if (listing()!.images.length > 1) {
+            <div class="thumbnail-images">
+              @for (image of listing()!.images; track image.id; let i = $index) {
+                <img 
+                  [src]="image.imageUrl" 
+                  [alt]="listing()!.title + ' - Imagen ' + (i + 1)"
+                  (click)="selectImage(i)"
+                  [class.active]="selectedImageIndex() === i"
+                  class="thumbnail"
+                />
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-section">
+          <div class="listing-header">
+            <h1>{{ listing()!.title }}</h1>
+            <div class="listing-price">{{ formatPrice(listing()!.price) }}</div>
+          </div>
+
+          <div class="listing-meta">
+            <div class="meta-item">
+              <span class="meta-label">Categoría:</span>
+              <span class="meta-value">{{ listing()!.category }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Condición:</span>
+              <span class="meta-value">{{ listing()!.condition }}</span>
+            </div>
+            @if (listing()!.location) {
+              <div class="meta-item">
+                <span class="meta-label">📍 Ubicación:</span>
+                <span class="meta-value">{{ listing()!.location }}</span>
+              </div>
+            }
+            <div class="meta-item">
+              <span class="meta-label">👁️ Vistas:</span>
+              <span class="meta-value">{{ listing()!.viewCount }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Publicado:</span>
+              <span class="meta-value">{{ formatDate(listing()!.createdAt) }}</span>
+            </div>
+          </div>
+
+          <div class="description-section">
+            <h2>Descripción</h2>
+            <p class="description-text">{{ listing()!.description }}</p>
+          </div>
+
+          <!-- Seller Section -->
+          <div class="seller-section">
+            <h3>Vendedor</h3>
+            <div class="seller-info">
+              <div class="seller-avatar">
+                @if (listing()!.user.profileImageUrl) {
+                  <img [src]="listing()!.user.profileImageUrl" [alt]="listing()!.user.username" />
+                } @else {
+                  <div class="avatar-placeholder">
+                    {{ listing()!.user.username.charAt(0).toUpperCase() }}
+                  </div>
+                }
+              </div>
+              <div class="seller-details">
+                <span class="seller-username">{{ listing()!.user.username }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            @if (!isOwner()) {
+              <button 
+                (click)="onSendMessage()" 
+                class="action-button primary-button"
+              >
+                💬 Enviar Mensaje al Vendedor
+              </button>
+            }
+            <button 
+              class="action-button secondary-button"
+              disabled
+            >
+              {{ listing()!.listingType === 'Auction' ? 'Pujar Ahora' : 'Comprar Ahora' }}
+            </button>
+          </div>
+          @if (listing()!.listingType === 'Auction') {
+            <div class="auction-note">
+              <p>ℹ️ La funcionalidad de pujas se implementará próximamente</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+

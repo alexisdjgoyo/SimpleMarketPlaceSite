@@ -91,7 +91,7 @@
     @if (!loading() && hasListings()) {
       <div class="listings-grid">
         @for (listing of listings(); track listing.id) {
-          <div class="listing-card" [routerLink]="['/listings', listing.id]">
+          <a class="listing-card" [routerLink]="['/listings', listing.id]">
             <div class="listing-image-container">
               <img 
                 [src]="getPrimaryImage(listing)" 
@@ -123,7 +123,7 @@
                 <span>Vendedor: {{ listing.user.username }}</span>
               </div>
             </div>
-          </div>
+          </a>
         }
       </div>
 

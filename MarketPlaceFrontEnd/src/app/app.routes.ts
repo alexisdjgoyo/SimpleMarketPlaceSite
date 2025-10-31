@@ -13,6 +13,10 @@ export const routes: Routes = [
     // canActivate: [authGuard] // Se puede agregar cuando esté implementado
   },
   {
+    path: 'listings/:id',
+    loadComponent: () => import('./features/listings/listing-detail/listing-detail').then(m => m.ListingDetailComponent)
+  },
+  {
     path: 'auth',
     children: [
       {
