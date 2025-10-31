@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <a routerLink="/">SimpleMarketPlace</a>
+    </div>
+    
+    <div class="navbar-menu">
+      <a routerLink="/marketplace" routerLinkActive="active" class="nav-link">
+        Marketplace
+      </a>
+      
+      @if (isAuthenticated()) {
+        <div class="user-menu">
+          <span class="user-name">Hola, {{ currentUser()?.firstName }}</span>
+          <a routerLink="/profile" class="nav-link">Mi Perfil</a>
+          <button (click)="logout()" class="nav-link btn-logout">Cerrar Sesión</button>
+        </div>
+      } @else {
+        <div class="auth-links">
+          <a routerLink="/auth/login" class="nav-link">Iniciar Sesión</a>
+          <a routerLink="/auth/register" class="btn-nav btn-primary">Registrarse</a>
+        </div>
+      }
+    </div>
+  </div>
+</nav>
+

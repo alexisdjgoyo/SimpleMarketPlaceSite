@@ -5,8 +5,12 @@ import { noAuthGuard } from './core/guards/no-auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: '/home',
-    pathMatch: 'full'
+    loadComponent: () => import('./features/home/home').then(m => m.HomeComponent)
+  },
+  {
+    path: 'marketplace',
+    loadComponent: () => import('./features/marketplace/marketplace').then(m => m.MarketplaceComponent)
+    // canActivate: [authGuard] // Se puede agregar cuando esté implementado
   },
   {
     path: 'auth',
@@ -25,6 +29,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '/auth/login'
+    redirectTo: ''
   }
 ];
