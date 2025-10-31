@@ -1,5 +1,6 @@
 using System.Text;
 using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -16,7 +17,16 @@ using MarketPlaceBackend.Validators;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
+
+// FluentValidation - New way
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddFluentValidationClientsideAdapters();
 
 // Configure SQLite Database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -69,8 +79,9 @@ builder.Services.AddScoped<IListingService, ListingService>();
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(MappingProfiles));
 
-// FluentValidation
+// FluentValidation - Validators
 builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateListingValidator>();
 
 // Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();

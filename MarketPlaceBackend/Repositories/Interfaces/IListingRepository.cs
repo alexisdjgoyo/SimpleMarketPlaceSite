@@ -9,6 +9,7 @@ public interface IListingRepository
     Task<Listing?> GetByIdAsync(int id);
     Task<Listing?> GetByIdWithDetailsAsync(int id);
     Task<List<Listing>> GetByUserIdAsync(int userId);
+    Task<PaginatedResult<Listing>> GetByUserIdAsync(int userId, int page, int pageSize, string? status = null);
     Task<Listing> AddAsync(Listing listing);
     void Update(Listing listing);
     void Delete(Listing listing);

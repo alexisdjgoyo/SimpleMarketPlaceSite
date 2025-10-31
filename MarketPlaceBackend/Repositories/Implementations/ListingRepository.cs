@@ -113,6 +113,38 @@ public class ListingRepository : IListingRepository
             .ToListAsync();
     }
 
+    public async Task<PaginatedResult<Listing>> GetByUserIdAsync(int userId, int page, int pageSize, string? status = null)
+    {
+        var query = _context.Listings
+            .Include(l => l.User)
+            .Include(l => l.Images.OrderBy(img => img.DisplayOrder))
+            .Where(l => l.UserId == userId && l.Status != ListingStatus.Deleted)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            if (Enum.TryParse<ListingStatus>(status, out var listingStatus))
+            {
+                query = query.Where(l => l.Status == listingStatus);
+            }
+        }
+
+        var totalCount = await query.CountAsync();
+
+        var skip = (page - 1) * pageSize;
+        var items = await query
+            .OrderByDescending(l => l.CreatedAt)
+            .Skip(skip)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return new PaginatedResult<Listing>
+        {
+            Items = items,
+            TotalCount = totalCount
+        };
+    }
+
     public async Task<Listing> AddAsync(Listing listing)
     {
         await _context.Listings.AddAsync(listing);

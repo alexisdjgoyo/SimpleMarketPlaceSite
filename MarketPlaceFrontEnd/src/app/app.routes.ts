@@ -13,13 +13,28 @@ export const routes: Routes = [
     // canActivate: [authGuard] // Se puede agregar cuando esté implementado
   },
   {
-    path: 'listings/:id',
-    loadComponent: () => import('./features/listings/listing-detail/listing-detail').then(m => m.ListingDetailComponent)
-  },
-  {
     path: 'dashboard',
     loadComponent: () => import('./features/dashboard/dashboard').then(m => m.DashboardComponent),
     canActivate: [authGuard]
+  },
+  {
+    path: 'listings/create',
+    loadComponent: () => import('./features/listings/create-listing/create-listing').then(m => m.CreateListingComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'listings/my',
+    loadComponent: () => import('./features/listings/my-listings/my-listings').then(m => m.MyListingsComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'listings/:id/edit',
+    loadComponent: () => import('./features/listings/edit-listing/edit-listing').then(m => m.EditListingComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'listings/:id',
+    loadComponent: () => import('./features/listings/listing-detail/listing-detail').then(m => m.ListingDetailComponent)
   },
   {
     path: 'auth',
@@ -41,3 +56,4 @@ export const routes: Routes = [
     redirectTo: ''
   }
 ];
+

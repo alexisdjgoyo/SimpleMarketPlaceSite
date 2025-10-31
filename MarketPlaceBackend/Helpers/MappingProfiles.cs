@@ -20,6 +20,8 @@ public class MappingProfiles : Profile
             .ForMember(dest => dest.Images, opt => opt.MapFrom(src => src.Images.OrderBy(img => img.DisplayOrder)));
 
         CreateMap<ListingImage, ListingImageDto>();
+        
+        // Create/Update mappings (no reverse mapping needed for DTOs to Entities)
     }
 }
 

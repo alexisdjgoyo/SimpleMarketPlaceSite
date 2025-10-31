@@ -1,0 +1,111 @@
+<app-navbar />
+
+<div class="my-listings-container">
+  <div class="container">
+    <div class="header">
+      <h1>Mis Anuncios</h1>
+      <a [routerLink]="['/listings/create']" class="create-button">
+        ➕ Crear Nuevo Anuncio
+      </a>
+    </div>
+
+    <!-- Status Filter -->
+    <div class="filters-section">
+      <label for="status-filter">Filtrar por estado:</label>
+      <select 
+        id="status-filter"
+        [value]="selectedStatus()"
+        (change)="onStatusChange($any($event.target).value)"
+        class="status-select"
+      >
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+      <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Cargando anuncios...</p>
+      </div>
+    }
+
+    <!-- Error State -->
+    @if (error() && !loading()) {
+      <div class="error-container">
+        <p>{{ error() }}</p>
+        <button (click)="loadListings()" class="retry-button">Reintentar</button>
+      </div>
+    }
+
+    <!-- Listings Grid -->
+    @if (!loading() && !error() && listings().length > 0) {
+      <div class="listings-grid">
+        @for (listing of listings(); track listing.id) {
+          <div class="listing-card" [routerLink]="['/listings', listing.id]">
+            <div class="listing-image-container">
+              <img 
+                [src]="getPrimaryImage(listing)" 
+                [alt]="listing.title"
+                class="listing-image"
+              />
+              <span [class]="'status-badge ' + getStatusBadgeClass(listing.status)">
+                {{ getStatusLabel(listing.status) }}
+              </span>
+            </div>
+            <div class="listing-info">
+              <h3 class="listing-title">{{ listing.title }}</h3>
+              <p class="listing-description">
+                {{ listing.description | slice:0:80 }}{{ listing.description.length > 80 ? '...' : '' }}
+              </p>
+              <div class="listing-meta">
+                <div class="listing-price">{{ formatPrice(listing.price) }}</div>
+                <div class="listing-views">👁️ {{ listing.viewCount }}</div>
+              </div>
+              <div class="listing-footer">
+                <span class="listing-category">{{ listing.category }}</span>
+                <span class="listing-type">{{ listing.listingType === 'Sale' ? 'Venta' : 'Subasta' }}</span>
+              </div>
+              <div class="listing-actions">
+                <button 
+                  [routerLink]="['/listings', listing.id, 'edit']"
+                  (click)="$event.stopPropagation()"
+                  class="action-button edit-button"
+                >
+                  ✏️ Editar
+                </button>
+                <button 
+                  (click)="onDelete(listing.id, $event)"
+                  class="action-button delete-button"
+                >
+                  🗑️ Eliminar
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!loading() && !error() && listings().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h2>No tienes anuncios</h2>
+        <p>
+          @if (selectedStatus()) {
+            No tienes anuncios con el estado "{{ getSelectedStatusLabel() }}".
+          } @else {
+            Aún no has creado ningún anuncio. ¡Crea tu primer anuncio ahora!
+          }
+        </p>
+        <a [routerLink]="['/listings/create']" class="create-button-large">
+          ➕ Crear Mi Primer Anuncio
+        </a>
+      </div>
+    }
+  </div>
+</div>
+
