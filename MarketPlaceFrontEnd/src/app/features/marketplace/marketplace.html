@@ -2,8 +2,166 @@
 
 <div class="marketplace-container">
   <div class="container">
-    <h1>Marketplace</h1>
-    <p>Aquí se mostrarán los productos y listados. Esta funcionalidad se implementará próximamente.</p>
+    <div class="marketplace-header">
+      <h1>Marketplace</h1>
+      <p class="subtitle">Explora todos los productos disponibles</p>
+    </div>
+
+    <!-- Filters and Search -->
+    <div class="filters-section">
+      <div class="search-bar">
+        <input 
+          type="text" 
+          placeholder="Buscar productos..."
+          [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)"
+          (keyup.enter)="onSearch()"
+          class="search-input"
+        />
+        <button (click)="onSearch()" class="search-button">Buscar</button>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-group">
+          <label for="category">Categoría</label>
+          <select 
+            id="category"
+            [value]="selectedCategory()"
+            (change)="onCategoryChange($any($event.target).value)"
+            class="filter-select"
+          >
+            @for (category of categories; track category) {
+              <option [value]="category">{{ getCategoryLabel(category) }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="listingType">Tipo</label>
+          <select 
+            id="listingType"
+            [value]="selectedListingType()"
+            (change)="onListingTypeChange($any($event.target).value)"
+            class="filter-select"
+          >
+            <option value="">Todos</option>
+            <option value="Sale">Venta Directa</option>
+            <option value="Auction">Subasta</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortBy">Ordenar por</label>
+          <select 
+            id="sortBy"
+            [value]="sortBy()"
+            (change)="onSortChange($any($event.target).value, sortOrder())"
+            class="filter-select"
+          >
+            @for (option of sortOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortOrder">Orden</label>
+          <select 
+            id="sortOrder"
+            [value]="sortOrder()"
+            (change)="onSortChange(sortBy(), $any($event.target).value)"
+            class="filter-select"
+          >
+            <option value="desc">Descendente</option>
+            <option value="asc">Ascendente</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+      <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Cargando productos...</p>
+      </div>
+    }
+
+    <!-- Listings Grid -->
+    @if (!loading() && hasListings()) {
+      <div class="listings-grid">
+        @for (listing of listings(); track listing.id) {
+          <div class="listing-card" [routerLink]="['/listings', listing.id]">
+            <div class="listing-image-container">
+              <img 
+                [src]="getPrimaryImage(listing)" 
+                [alt]="listing.title"
+                class="listing-image"
+              />
+              @if (listing.listingType === 'Auction') {
+                <span class="listing-badge auction-badge">Subasta</span>
+              } @else {
+                <span class="listing-badge sale-badge">Venta</span>
+              }
+            </div>
+            <div class="listing-info">
+              <h3 class="listing-title">{{ listing.title }}</h3>
+              <p class="listing-description">{{ listing.description | slice:0:100 }}{{ listing.description.length > 100 ? '...' : '' }}</p>
+              <div class="listing-meta">
+                <div class="listing-price">{{ formatPrice(listing.price) }}</div>
+                <div class="listing-location">
+                  @if (listing.location) {
+                    📍 {{ listing.location }}
+                  }
+                </div>
+              </div>
+              <div class="listing-footer">
+                <span class="listing-category">{{ listing.category }}</span>
+                <span class="listing-views">👁️ {{ listing.viewCount }}</span>
+              </div>
+              <div class="listing-seller">
+                <span>Vendedor: {{ listing.user.username }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button 
+          [disabled]="!hasPreviousPage()"
+          (click)="goToPage(pagination().currentPage - 1)"
+          class="pagination-button"
+          [class.disabled]="!hasPreviousPage()"
+        >
+          Anterior
+        </button>
+        
+        <div class="pagination-info">
+          Página {{ pagination().currentPage }} de {{ pagination().totalPages }}
+          <span class="total-count">({{ pagination().totalCount }} productos)</span>
+        </div>
+        
+        <button 
+          [disabled]="!hasMorePages()"
+          (click)="goToPage(pagination().currentPage + 1)"
+          class="pagination-button"
+          [class.disabled]="!hasMorePages()"
+        >
+          Siguiente
+        </button>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!loading() && !hasListings()) {
+      <div class="empty-state">
+        <p>No se encontraron productos con los filtros seleccionados.</p>
+        <button (click)="selectedCategory.set(''); selectedListingType.set(''); searchTerm.set(''); loadListings()" class="clear-filters-button">
+          Limpiar Filtros
+        </button>
+      </div>
+    }
   </div>
 </div>
-

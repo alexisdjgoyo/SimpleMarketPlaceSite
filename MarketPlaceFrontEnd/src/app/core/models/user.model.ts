@@ -9,3 +9,9 @@ export interface User {
   createdAt: string;
 }
 
+export interface UserSummary {
+  id: number;
+  username: string;
+  profileImageUrl?: string;
+}
+
