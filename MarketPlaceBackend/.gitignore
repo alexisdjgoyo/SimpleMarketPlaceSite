@@ -67,3 +67,11 @@ TestResults/
 ###################################
 docker-compose.vs.debug.g.yml
 docker-compose.vs.release.g.yml
+
+###################################
+# Base de Datos SQLite
+###################################
+*.db
+*.db-shm
+*.db-wal
+marketplace.db
