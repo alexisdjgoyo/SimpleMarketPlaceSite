@@ -18,6 +18,11 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'profile',
+    loadComponent: () => import('./features/profile/profile').then(m => m.ProfileComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'listings/create',
     loadComponent: () => import('./features/listings/create-listing/create-listing').then(m => m.CreateListingComponent),
     canActivate: [authGuard]

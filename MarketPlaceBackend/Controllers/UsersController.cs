@@ -5,6 +5,8 @@ using System.Security.Claims;
 using MarketPlaceBackend.Models.DTOs.Users;
 using MarketPlaceBackend.Repositories.Interfaces;
 using MarketPlaceBackend.Services.Interfaces;
+using MarketPlaceBackend.Exceptions;
+using FluentValidation;
 
 namespace MarketPlaceBackend.Controllers;
 
@@ -16,15 +18,18 @@ public class UsersController : ControllerBase
     private readonly IUserRepository _userRepository;
     private readonly IListingRepository _listingRepository;
     private readonly IMapper _mapper;
+    private readonly IAuthService _authService;
 
     public UsersController(
         IUserRepository userRepository,
         IListingRepository listingRepository,
-        IMapper mapper)
+        IMapper mapper,
+        IAuthService authService)
     {
         _userRepository = userRepository;
         _listingRepository = listingRepository;
         _mapper = mapper;
+        _authService = authService;
     }
 
     [HttpGet("dashboard/stats")]
@@ -66,6 +71,26 @@ public class UsersController : ControllerBase
         }
 
         return Ok(_mapper.Map<UserDto>(user));
+    }
+
+    [HttpPut("profile")]
+    public async Task<ActionResult<UserDto>> UpdateProfile(UpdateUserDto updateDto)
+    {
+        var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        
+        try
+        {
+            var updatedUser = await _authService.UpdateUserAsync(userId, updateDto);
+            return Ok(updatedUser);
+        }
+        catch (ConflictException ex)
+        {
+            return Conflict(new { message = ex.Message });
+        }
+        catch (UnauthorizedException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
     }
 }
 

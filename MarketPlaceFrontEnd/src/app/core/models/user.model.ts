@@ -15,3 +15,11 @@ export interface UserSummary {
   profileImageUrl?: string;
 }
 
+export interface UpdateUserRequest {
+  username: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber?: string;
+  profileImageUrl?: string;
+}
+

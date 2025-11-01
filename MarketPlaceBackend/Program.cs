@@ -89,6 +89,7 @@ builder.Services.AddAutoMapper(typeof(MappingProfiles));
 // FluentValidation - Validators
 builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateListingValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateUserValidator>();
 
 // Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();

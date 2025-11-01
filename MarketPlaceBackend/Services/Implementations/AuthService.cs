@@ -114,5 +114,34 @@ public class AuthService : IAuthService
 
         return _mapper.Map<UserDto>(user);
     }
+
+    public async Task<UserDto> UpdateUserAsync(int userId, UpdateUserDto updateDto)
+    {
+        var user = await _userRepository.GetByIdAsync(userId);
+        
+        if (user == null)
+        {
+            throw new UnauthorizedException("User not found");
+        }
+
+        // Check if username is being changed and if new username already exists
+        if (user.Username != updateDto.Username && await _userRepository.ExistsByUsernameAsync(updateDto.Username))
+        {
+            throw new ConflictException("El nombre de usuario ya está en uso");
+        }
+
+        // Update properties
+        user.Username = updateDto.Username;
+        user.FirstName = updateDto.FirstName;
+        user.LastName = updateDto.LastName;
+        user.PhoneNumber = updateDto.PhoneNumber;
+        user.ProfileImageUrl = updateDto.ProfileImageUrl;
+        user.UpdatedAt = DateTime.UtcNow;
+
+        _userRepository.Update(user);
+        await _userRepository.SaveChangesAsync();
+
+        return _mapper.Map<UserDto>(user);
+    }
 }
 
