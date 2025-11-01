@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { Router, ActivatedRoute } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
 import { NavbarComponent } from './navbar';
 import { AuthService } from '../../../core/services/auth.service';
@@ -13,7 +13,6 @@ describe('NavbarComponent', () => {
   let authService: jasmine.SpyObj<AuthService>;
   let messageService: jasmine.SpyObj<MessageService>;
   let chatService: jasmine.SpyObj<ChatSignalRService>;
-  let router: jasmine.SpyObj<Router>;
   let messageReceivedSubject: Subject<any>;
 
   beforeEach(async () => {
@@ -27,17 +26,13 @@ describe('NavbarComponent', () => {
     const chatServiceSpy = jasmine.createSpyObj('ChatSignalRService', ['startConnection'], {
       messageReceived$: messageReceivedSubject.asObservable()
     });
-    const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
-    const activatedRouteSpy = jasmine.createSpyObj('ActivatedRoute', [], { snapshot: { paramMap: new Map() } });
 
     await TestBed.configureTestingModule({
-      imports: [NavbarComponent, HttpClientTestingModule],
+      imports: [NavbarComponent, HttpClientTestingModule, RouterModule.forRoot([])],
       providers: [
         { provide: AuthService, useValue: authServiceSpy },
         { provide: MessageService, useValue: messageServiceSpy },
-        { provide: ChatSignalRService, useValue: chatServiceSpy },
-        { provide: Router, useValue: routerSpy },
-        { provide: ActivatedRoute, useValue: activatedRouteSpy }
+        { provide: ChatSignalRService, useValue: chatServiceSpy }
       ]
     }).compileComponents();
 
@@ -46,7 +41,6 @@ describe('NavbarComponent', () => {
     authService = TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>;
     messageService = TestBed.inject(MessageService) as jasmine.SpyObj<MessageService>;
     chatService = TestBed.inject(ChatSignalRService) as jasmine.SpyObj<ChatSignalRService>;
-    router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
   });
 
   afterEach(() => {
@@ -61,8 +55,8 @@ describe('NavbarComponent', () => {
     it('should load unread count when authenticated', () => {
       // Arrange
       authService.isAuthenticated.and.returnValue(true);
-      messageService.getUnreadCount.and.returnValue({ subscribe: (callback: any) => {
-        callback({ count: 5 });
+      messageService.getUnreadCount.and.returnValue({ subscribe: ({ next }: any) => {
+        next({ count: 5 });
       } } as any);
 
       // Act
@@ -88,10 +82,15 @@ describe('NavbarComponent', () => {
     it('should listen for new messages when authenticated', (done) => {
       // Arrange
       authService.isAuthenticated.and.returnValue(true);
+      let callCount = 0;
       messageService.getUnreadCount.and.returnValue({ 
-        subscribe: (callback: any) => {
-          callback({ count: 0 });
-          done();
+        subscribe: ({ next }: any) => {
+          next({ count: callCount });
+          callCount++;
+          // Done only after second call (from messageReceived$)
+          if (callCount > 1) {
+            done();
+          }
         } 
       } as any);
 
@@ -170,8 +169,8 @@ describe('NavbarComponent', () => {
     it('should update unread count from service', () => {
       // Arrange
       messageService.getUnreadCount.and.returnValue({
-        subscribe: (callback: any) => {
-          callback({ count: 10 });
+        subscribe: ({ next }: any) => {
+          next({ count: 10 });
         }
       } as any);
 
@@ -187,7 +186,7 @@ describe('NavbarComponent', () => {
       // Arrange
       const consoleErrorSpy = spyOn(console, 'error');
       messageService.getUnreadCount.and.returnValue({
-        subscribe: (success: any, error: any) => {
+        subscribe: ({ error }: any) => {
           error({ message: 'Test error' });
         }
       } as any);
