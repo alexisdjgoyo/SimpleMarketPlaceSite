@@ -1,5 +1,9 @@
 # SimpleMarketPlace Project Documentation
 
+> **Note**: Start here! This folder contains detailed technical documentation for the SimpleMarketPlace project.
+> 
+> For getting started instructions, setup guides, and quick overview, see the [main README.md](../README.md) in the project root.
+
 ## 📋 Documentation Index
 
 This folder contains all technical and architectural documentation for the SimpleMarketPlace project.
