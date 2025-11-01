@@ -46,6 +46,7 @@ SimpleMarketPlaceSite/
 | **08-conventions.md** | Code standards | Always |
 | **09-development-guide.md** | Complete step-by-step | Main guide |
 | **10-deployment.md** | Deploy and production | When finishing |
+| **TESTING-SUMMARY.md** | Testing infrastructure | When writing tests |
 | **HOW-TO-USE-WITH-AI.md** | Guide for using docs with AI | Essential |
 
 ---
