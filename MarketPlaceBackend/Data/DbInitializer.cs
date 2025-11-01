@@ -364,7 +364,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = saleListings[0].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=iPhone+13+Pro+Max",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=iPhone+13+Pro+Max",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-5)
@@ -373,7 +373,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = saleListings[1].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=Bicicleta+Trek",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=Bicicleta+Trek",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-4)
@@ -382,7 +382,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = saleListings[2].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=Sofa+Gris",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=Sofa+Gris",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-3)
@@ -391,7 +391,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = saleListings[3].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=Harry+Potter+Collection",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=Harry+Potter+Collection",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-2)
@@ -400,7 +400,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = saleListings[4].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=Nintendo+Switch+OLED",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=Nintendo+Switch+OLED",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-1)
@@ -409,7 +409,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = auctionListings[0].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=Rolex+Submariner+Vintage",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=Rolex+Submariner+Vintage",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-7)
@@ -418,7 +418,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = auctionListings[1].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=Tesla+Model+3",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=Tesla+Model+3",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-6)
@@ -427,7 +427,7 @@ public static class DbInitializer
             new ListingImage
             {
                 ListingId = auctionListings[2].Id,
-                ImageUrl = "https://via.placeholder.com/800x600?text=Canon+EOS+R5",
+                ImageUrl = "https://dummyimage.com/600x400/fff/aaa&text=Canon+EOS+R5",
                 IsPrimary = true,
                 DisplayOrder = 0,
                 CreatedAt = DateTime.UtcNow.AddDays(-4)
