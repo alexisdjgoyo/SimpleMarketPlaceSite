@@ -1,0 +1,72 @@
+<app-navbar />
+
+<div class="conversations-container">
+  <div class="container">
+    <div class="header">
+      <h1>Mensajes</h1>
+    </div>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Cargando conversaciones...</p>
+      </div>
+    } @else if (error()) {
+      <div class="error-container">
+        <p>{{ error() }}</p>
+        <button (click)="loadConversations()" class="retry-button">Reintentar</button>
+      </div>
+    } @else if (conversations().length > 0) {
+      <div class="conversations-list">
+        @for (conversation of conversations(); track conversation.id) {
+          <div class="conversation-item-container">
+            <a [routerLink]="['/messages', conversation.id]" class="conversation-item">
+              <div class="conversation-avatar">
+                @if (conversation.listing.primaryImage) {
+                  <img [src]="conversation.listing.primaryImage" [alt]="conversation.listing.title" />
+                } @else {
+                  <div class="avatar-placeholder">
+                    {{ conversation.listing.title.charAt(0).toUpperCase() }}
+                  </div>
+                }
+              </div>
+              <div class="conversation-content">
+                <div class="conversation-header">
+                  <div class="conversation-users">
+                    <h3>{{ conversation.otherUser.username }}</h3>
+                    <span class="conversation-listing">{{ conversation.listing.title }}</span>
+                  </div>
+                  @if (conversation.lastMessage) {
+                    <span class="conversation-time">{{ formatDate(conversation.lastMessage.sentAt) }}</span>
+                  }
+                </div>
+                @if (conversation.lastMessage) {
+                  <p class="conversation-preview">
+                    {{ conversation.lastMessage.content | slice:0:60 }}{{ conversation.lastMessage.content.length > 60 ? '...' : '' }}
+                  </p>
+                }
+              </div>
+              @if (conversation.unreadCount > 0) {
+                <div class="unread-badge">{{ conversation.unreadCount }}</div>
+              }
+            </a>
+            <button 
+              (click)="onDeleteConversation(conversation.id, $event)" 
+              class="delete-button"
+              title="Eliminar conversación"
+            >
+              🗑️
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-icon">💬</div>
+        <h2>No tienes conversaciones</h2>
+        <p>Inicia una conversación desde un anuncio para empezar a chatear.</p>
+      </div>
+    }
+  </div>
+</div>
+

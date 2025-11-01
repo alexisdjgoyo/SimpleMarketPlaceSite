@@ -37,6 +37,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/listings/listing-detail/listing-detail').then(m => m.ListingDetailComponent)
   },
   {
+    path: 'messages',
+    loadComponent: () => import('./features/messages/conversations-list/conversations-list').then(m => m.ConversationsListComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'messages/:id',
+    loadComponent: () => import('./features/messages/chat-window/chat-window').then(m => m.ChatWindowComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'auth',
     children: [
       {

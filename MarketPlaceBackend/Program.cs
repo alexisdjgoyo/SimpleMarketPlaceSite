@@ -13,6 +13,7 @@ using MarketPlaceBackend.Repositories.Interfaces;
 using MarketPlaceBackend.Services.Implementations;
 using MarketPlaceBackend.Services.Interfaces;
 using MarketPlaceBackend.Validators;
+using MarketPlaceBackend.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,9 @@ builder.Services.AddControllers()
 // FluentValidation - New way
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddFluentValidationClientsideAdapters();
+
+// SignalR
+builder.Services.AddSignalR();
 
 // Configure SQLite Database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -71,10 +75,13 @@ builder.Services.AddAuthorization();
 // Repositories
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IListingRepository, ListingRepository>();
+builder.Services.AddScoped<IConversationRepository, ConversationRepository>();
+builder.Services.AddScoped<IMessageRepository, MessageRepository>();
 
 // Services
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IListingService, ListingService>();
+builder.Services.AddScoped<IMessageService, MessageService>();
 
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(MappingProfiles));
@@ -171,5 +178,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// SignalR Hub
+app.MapHub<ChatHub>("/hubs/chat");
 
 app.Run();

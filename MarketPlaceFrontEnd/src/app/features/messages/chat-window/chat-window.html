@@ -1,0 +1,66 @@
+<app-navbar />
+
+<div class="chat-window-container">
+  @if (loading()) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Cargando conversación...</p>
+    </div>
+  } @else if (error()) {
+    <div class="error-container">
+      <p>{{ error() }}</p>
+      <button (click)="goBack()" class="back-button">Volver</button>
+    </div>
+  } @else if (conversation()) {
+    <div class="chat-container">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <button (click)="goBack()" class="back-button-header">←</button>
+        <div class="chat-header-info">
+          @if (conversation()!.listing.primaryImage) {
+            <img [src]="conversation()!.listing.primaryImage" [alt]="conversation()!.listing.title" class="header-listing-image" />
+          }
+          <div>
+            <h2>{{ conversation()!.otherUser.username }}</h2>
+            <p class="listing-title">{{ conversation()!.listing.title }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages Container -->
+      <div class="messages-container" #messagesContainer>
+        @for (message of messages(); track message.id) {
+          <div [class]="'message ' + (isMyMessage(message) ? 'message-sent' : 'message-received')">
+            <div class="message-content">
+              <p>{{ message.content }}</p>
+              <span class="message-time">{{ formatDate(message.sentAt) }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Message Input -->
+      <form [formGroup]="messageForm" (ngSubmit)="onSubmit()" class="message-input-container">
+        <input 
+          type="text"
+          formControlName="content"
+          placeholder="Escribe un mensaje..."
+          class="message-input"
+          [disabled]="sending()"
+        />
+        <button 
+          type="submit"
+          [disabled]="messageForm.invalid || sending()"
+          class="send-button"
+        >
+          @if (sending()) {
+            <span>...</span>
+          } @else {
+            <span>Enviar</span>
+          }
+        </button>
+      </form>
+    </div>
+  }
+</div>
+

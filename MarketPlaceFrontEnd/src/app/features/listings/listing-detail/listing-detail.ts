@@ -4,6 +4,7 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { NavbarComponent } from '../../../shared/components/navbar/navbar';
 import { ListingService } from '../../../core/services/listing.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { MessageService } from '../../../core/services/message.service';
 import { Listing } from '../../../core/models/listing.model';
 
 @Component({
@@ -16,6 +17,7 @@ import { Listing } from '../../../core/models/listing.model';
 export class ListingDetailComponent implements OnInit {
   private listingService = inject(ListingService);
   private authService = inject(AuthService);
+  private messageService = inject(MessageService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
@@ -104,13 +106,22 @@ export class ListingDetailComponent implements OnInit {
     const listing = this.listing();
     if (!listing) return;
 
-    // Por ahora, solo mostramos un mensaje. La mensajería completa se implementará más adelante
-    alert(`Funcionalidad de mensajería próximamente.\nPodrás enviar un mensaje a ${listing.user.username} sobre "${listing.title}"`);
+    // Crear conversación o navegar a la existente
+    const message = prompt(`Envía un mensaje a ${listing.user.username} sobre "${listing.title}":`);
     
-    // TODO: Implementar apertura de modal/conversación cuando se implemente la mensajería
-    // this.router.navigate(['/messages/conversations'], {
-    //   queryParams: { listingId: listing.id, userId: listing.user.id }
-    // });
+    if (message && message.trim()) {
+      this.messageService.createConversation({
+        listingId: listing.id,
+        message: message.trim()
+      }).subscribe({
+        next: (conversation) => {
+          this.router.navigate(['/messages', conversation.id]);
+        },
+        error: (err) => {
+          alert(err.error?.message || 'Error al crear la conversación');
+        }
+      });
+    }
   }
 
   goBack(): void {

@@ -1,5 +1,6 @@
 using AutoMapper;
 using MarketPlaceBackend.Models.DTOs.Listings;
+using MarketPlaceBackend.Models.DTOs.Messages;
 using MarketPlaceBackend.Models.DTOs.Users;
 using MarketPlaceBackend.Models.Entities;
 
@@ -22,6 +23,10 @@ public class MappingProfiles : Profile
         CreateMap<ListingImage, ListingImageDto>();
         
         // Create/Update mappings (no reverse mapping needed for DTOs to Entities)
+        
+        // Message mappings
+        CreateMap<Message, MessageDto>();
+        CreateMap<User, UserSummaryDto>();
     }
 }
 
